@@ -1,0 +1,22 @@
+---
+description: Structure modulaire hexagonale
+globs: src/**/*.ts
+alwaysApply: false
+---
+
+# Structure d'un module
+
+```
+src/modules/<module>/
+  domain/           entités, value objects, ports, erreurs
+  application/      use-cases, mappers
+  infrastructure/   ORM, repositories, adaptateurs
+  presentation/     controllers, DTO HTTP, guards du module
+  <module>.module.ts
+```
+
+Dépendances autorisées : `presentation → application → domain` et `infrastructure → domain`.
+
+`domain/` n'importe ni NestJS, ni TypeORM, ni un SDK. Le transverse (storage, sms, horloge, logger) vit dans `src/shared/`. La config validée vit dans `src/config/`.
+
+Un stub de phase 2 est marqué `// TODO(phase-2)` et lève une erreur métier. Il ne renvoie pas un faux succès.

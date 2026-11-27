@@ -1,0 +1,23 @@
+---
+description: Identifiants UUID générés par PostgreSQL
+globs: src/**/*.ts
+alwaysApply: false
+---
+
+# UUID
+
+Toute clé primaire ou étrangère est un UUID. Aucun entier auto-incrémenté.
+
+- Colonne `id` : `uuid`, défaut SQL `gen_random_uuid()`.
+- Extension `pgcrypto` (ou `uuid-ossp`) posée dans une migration, pas via `synchronize`.
+- Le domaine ne génère un identifiant que via `UuidGeneratorPort`.
+
+```typescript
+// ❌ BAD
+@PrimaryGeneratedColumn()
+id!: number;
+
+// ✅ GOOD
+@PrimaryGeneratedColumn('uuid')
+id!: string;
+```

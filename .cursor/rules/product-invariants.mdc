@@ -1,0 +1,18 @@
+---
+description: Invariants métier anti-désintermédiation
+alwaysApply: true
+---
+
+# Invariants produit
+
+Le Baol Service met en relation des employeurs et du personnel de maison. Le backend empêche le contournement de la commission.
+
+- Rôles : `EMPLOYER`, `EMPLOYEE`, `ADMIN`, `SUPER_ADMIN`.
+- Un placement suit `REQUESTED → ACCEPTED → FEE_PENDING → FEE_PAID → FINALIZED`, plus `REJECTED`, `CANCELLED`, `EXPIRED`.
+- Le téléphone réel n'est révélé qu'à `FEE_PAID`. Avant cela, `ContentModerationPort` masque numéros et coordonnées dans la messagerie.
+- Un avis n'est autorisé que si l'auteur a un placement `FINALIZED` avec le profil noté.
+- Les montants sont des entiers (plus petite unité). La devise par défaut vient de la config (`XOF`).
+- Préfixe HTTP : `/api/v1`. Réponse : `{ success, data, meta?, message }`.
+
+Phase 1 : auth, profils, vérification, médias, recherche, placements, messagerie masquée, paiement, admin.
+Phase 2 : squelettes qui échouent explicitement (`// TODO(phase-2)`), pas de faux succès.

@@ -1,0 +1,23 @@
+---
+description: Aucune valeur métier, secret ou durée en dur
+alwaysApply: true
+---
+
+# Zéro valeur en dur
+
+Interdit dans le code exécuté : secret, URL, clé, durée, taille, pourcentage, devise, regex métier, message utilisateur.
+
+Chaîne obligatoire : variable d'environnement validée → `registerAs` typé → constante ou enum dans `common/constants` → message i18n (`fr`, puis `en`, `wo`).
+
+- Les montants, frais, TTL OTP, MIME, tailles de fichier et la durée de non-contournement ont leur défaut dans la config et seront stockés en base (modifiables par `SUPER_ADMIN`).
+- Les exemples Swagger illustrent le contrat. Ils ne sont pas la source de vérité à l'exécution.
+- Les identifiants de contrat d'API (nom de schéma OpenAPI, code d'erreur stable) vivent dans `common/constants`.
+- Ne jamais committer `.env`. Tenir `.env.example` à jour.
+
+```typescript
+// ❌ BAD
+const fee = 15000;
+
+// ✅ GOOD
+const fee = business.placementFeeFixedAmount;
+```

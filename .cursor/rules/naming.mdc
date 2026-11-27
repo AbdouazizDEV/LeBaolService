@@ -1,0 +1,18 @@
+---
+description: Nommage, ESM et langue du code
+globs: "**/*.ts"
+alwaysApply: false
+---
+
+# Nommage
+
+- Fichiers et symboles en anglais. Messages utilisateur en français via i18n.
+- NestJS 12 est ESM : les imports relatifs se terminent par `.js`.
+- Use-case : verbe + objet (`RequestPlacementUseCase`). Port : nom de capacité (`StoragePort`). Adaptateur : fournisseur + port (`CloudinaryStorageAdapter`).
+- DTO HTTP : suffixe `Dto`. Entité ORM : suffixe `OrmEntity` pour ne pas la confondre avec l'entité de domaine.
+- Pas de `any`. Pas de `strict` assoupli pour faire passer un fichier.
+- `synchronize: true` est interdit, y compris en développement.
+
+```typescript
+import { AppModule } from './app.module.js';
+```

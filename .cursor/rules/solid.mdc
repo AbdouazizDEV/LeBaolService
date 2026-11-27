@@ -1,0 +1,20 @@
+---
+description: Principes SOLID du backend Le Baol Service
+alwaysApply: true
+---
+
+# SOLID
+
+- Un controller ne fait que HTTP. La règle métier vit dans un use-case, la persistance dans un repository.
+- Étendre par une nouvelle classe enregistrée en DI. Ne pas modifier un use-case pour ajouter un fournisseur.
+- Une implémentation respecte le contrat de son port : pas d'exception hors du contrat, pas de sémantique changée.
+- Préférer deux ports petits (`PaymentInitiator`, `PaymentWebhookVerifier`) à un service fourre-tout.
+- `domain/` et `application/` dépendent d'abstractions injectées par token (`Symbol`), jamais d'une classe concrète.
+
+```typescript
+// ❌ BAD — le use-case connaît Cloudinary
+await this.cloudinary.uploader.upload(file);
+
+// ✅ GOOD
+await this.storage.upload(file);
+```

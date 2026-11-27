@@ -1,0 +1,19 @@
+---
+description: Swagger obligatoire sur chaque endpoint
+globs: "**/*controller.ts,**/*.dto.ts"
+alwaysApply: false
+---
+
+# Swagger
+
+Chaque route a `@ApiTags`, `@ApiOperation`, `@ApiBearerAuth` si elle n'est pas `@Public()`, et `@ApiResponse` pour le succès plus les erreurs qu'elle peut réellement produire (400, 401, 403, 404, 409, 422).
+
+Chaque propriété de DTO a `@ApiProperty` avec un exemple réaliste. Les filtres et la pagination ont `@ApiQuery`.
+
+Swagger est servi sur le chemin `SWAGGER_PATH` (défaut documenté : `/api/docs`). Ne pas documenter un endpoint seulement dans le README.
+
+```typescript
+@ApiTags('Placements')
+@ApiOperation({ summary: 'Demander une mise en relation' })
+@ApiOkResponse({ type: PlacementDto })
+```

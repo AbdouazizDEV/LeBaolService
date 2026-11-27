@@ -1,0 +1,21 @@
+---
+description: Ports et adaptateurs, fournisseurs remplaçables par variable d'environnement
+alwaysApply: true
+---
+
+# Ports et adaptateurs
+
+Chaque outil externe a un port dans `domain/` ou `shared/`, et un adaptateur dans `infrastructure/`.
+
+- Le choix d'adaptateur se fait dans une factory qui lit `*_PROVIDER`.
+- Changer Cloudinary, le SMS ou un opérateur de paiement = nouvel adaptateur + variable d'environnement. Aucun use-case ne change.
+- Les repositories sont des ports. TypeORM reste dans `infrastructure/`.
+- Interdit : importer `cloudinary`, `typeorm`, un SDK de paiement, `argon2` ou `jsonwebtoken` depuis `domain/` ou `application/`.
+
+```typescript
+// ❌ BAD
+import { Repository } from 'typeorm';
+
+// ✅ GOOD
+export const PLACEMENT_REPOSITORY = Symbol('PLACEMENT_REPOSITORY');
+```

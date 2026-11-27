@@ -1,0 +1,23 @@
+export const NODE_ENVIRONMENTS = ['development', 'test', 'production'] as const;
+export const LOG_LEVELS = ['fatal', 'error', 'warn', 'info', 'debug', 'trace'] as const;
+export const STORAGE_PROVIDERS = ['cloudinary', 'memory', 's3', 'gcs', 'supabase'] as const;
+export const SMS_PROVIDERS = ['console', 'orange', 'twilio', 'infobip'] as const;
+export const MAIL_PROVIDERS = ['console', 'smtp', 'resend', 'sendgrid'] as const;
+export const PUSH_PROVIDERS = ['console', 'fcm', 'onesignal'] as const;
+export const CACHE_PROVIDERS = ['memory', 'redis'] as const;
+export const GEOLOCATION_PROVIDERS = ['haversine', 'google-maps', 'mapbox'] as const;
+export const DOCUMENT_PROVIDERS = ['pdf'] as const;
+export const PAYMENT_PROVIDERS = ['wave', 'orange-money', 'free-money', 'card'] as const;
+export const PLACEMENT_FEE_MODES = ['salary-month', 'fixed'] as const;
+
+export type NodeEnvironment = (typeof NODE_ENVIRONMENTS)[number];
+export type LogLevel = (typeof LOG_LEVELS)[number];
+export type StorageProvider = (typeof STORAGE_PROVIDERS)[number];
+export type SmsProvider = (typeof SMS_PROVIDERS)[number];
+export type MailProvider = (typeof MAIL_PROVIDERS)[number];
+export type PushProvider = (typeof PUSH_PROVIDERS)[number];
+export type CacheProvider = (typeof CACHE_PROVIDERS)[number];
+export type GeolocationProvider = (typeof GEOLOCATION_PROVIDERS)[number];
+export type DocumentProvider = (typeof DOCUMENT_PROVIDERS)[number];
+export type PaymentProvider = (typeof PAYMENT_PROVIDERS)[number];
+export type PlacementFeeMode = (typeof PLACEMENT_FEE_MODES)[number];

@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+.env
+.env.local
+.env.*.local
+*.log
+.idea
+.vscode
+.DS_Store
+*.tsbuildinfo
+tmp
+uploads

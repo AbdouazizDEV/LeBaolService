@@ -1,0 +1,15 @@
+dist
+coverage
+node_modules
+.git
+.cursor
+.agents
+.claude
+.env
+.env.test
+**/*.spec.ts
+test
+README.md
+AGENTS.md
+CLAUDE.md
+*.md
